@@ -1,19 +1,21 @@
 class Solution {
 public:
-    bool containsDuplicate(vector<int>& nums) 
-    {
-        multiset<int> tmp(nums.begin(),nums.end());
-        set<int> tmp2(nums.begin(),nums.end());
-        int n = 0;
-        for(int x : tmp2)
+    bool containsDuplicate(vector<int>& nums) {
+        sort(nums.begin(),nums.end());
+        for(int i = 0 ; i < nums.size()-1;i++)
         {
-            int max = tmp.count(x);
-            if(max > n)
-            {
-                n =max;
-            }
+           for(int j = i+1 ; i < nums.size();j++)
+           {
+             if( nums[i]!=nums[j])
+              {
+         
+                break;
+              }
+             else return true;
+           }
+          
+         
         }
-        if(n == 1 ) return false;
-        else return true;
+        return false;
     }
 };
